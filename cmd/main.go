@@ -42,5 +42,10 @@ func main() {
 	}
 	defer sqlDB.Close()
 
+	if err := db.MigrateDB(database, logger); err != nil {
+		logger.Error("migration initialization failed", "error", err)
+		os.Exit(1)
+	}
+
 	logger.Info("profile service initialized successfully")
 }
