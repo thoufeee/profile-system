@@ -18,6 +18,7 @@ type Config struct {
 	DBPassword string
 	DBName     string
 	DBSSLMode  string
+	JWTSECRET  string
 }
 
 func LoadConfig(logger *slog.Logger) (*Config, error) {
@@ -35,6 +36,7 @@ func LoadConfig(logger *slog.Logger) (*Config, error) {
 		DBPassword: os.Getenv("DB_PASSWORD"),
 		DBName:     os.Getenv("DB_NAME"),
 		DBSSLMode:  os.Getenv("DB_SSLMODE"),
+		JWTSECRET:  os.Getenv("JWT_SECRET"),
 	}
 
 	if cfg.AppEnv == "" {
@@ -56,7 +58,8 @@ func LoadConfig(logger *slog.Logger) (*Config, error) {
 	if cfg.DBHost == "" ||
 		cfg.DBUser == "" ||
 		cfg.DBPassword == "" ||
-		cfg.DBName == "" {
+		cfg.DBName == "" ||
+		cfg.JWTSECRET == "" {
 
 		logger.Error("required database configuration is missing")
 
